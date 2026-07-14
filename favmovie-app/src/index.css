@@ -1,18 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap');
 
 :root {
-  --bg: #070b14;
-  --bg-soft: #0d1322;
-  --surface: rgba(14, 19, 33, 0.82);
-  --surface-strong: rgba(16, 23, 41, 0.96);
-  --text: rgba(226, 232, 240, 0.88);
-  --text-muted: rgba(203, 213, 225, 0.68);
-  --heading: #f8fafc;
-  --border: rgba(255, 255, 255, 0.08);
-  --accent: #7c5cff;
-  --accent-2: #ff5f6d;
-  --heading-font: 'Space Grotesk', 'Inter', sans-serif;
-  --body-font: 'Inter', system-ui, sans-serif;
+  --bg: #141414;
+  --bg-deep: #000000;
+  --surface: #181818;
+  --text: #e5e5e5;
+  --text-muted: #b3b3b3;
+  --heading: #ffffff;
+  --accent: #e50914;
+  --accent-hover: #f40612;
+  --border: rgba(255, 255, 255, 0.15);
+  --heading-font: 'Bebas Neue', Impact, Haettenschweiler, sans-serif;
+  --body-font: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --row-gap: 0.5vw;
+  --page-pad: 4%;
 }
 
 * {
@@ -21,31 +22,24 @@
 
 html {
   min-height: 100%;
-  background:
-    radial-gradient(circle at top left, rgba(124, 92, 255, 0.22), transparent 30%),
-    radial-gradient(circle at right 20%, rgba(255, 95, 109, 0.18), transparent 24%),
-    linear-gradient(180deg, #04070e 0%, #090d17 45%, #05070c 100%);
+  background: var(--bg-deep);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
   font-family: var(--body-font);
   color: var(--text);
-  background: transparent;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
-  opacity: 0.35;
+  display: none;
 }
 
 a {
@@ -60,7 +54,7 @@ input {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-  outline: 2px solid rgba(124, 92, 255, 0.95);
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
 
@@ -68,6 +62,7 @@ a:focus-visible {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
 }
 
 h1,
@@ -75,7 +70,8 @@ h2,
 h3 {
   margin: 0;
   color: var(--heading);
-  font-family: var(--heading-font);
+  font-family: var(--body-font);
+  font-weight: 700;
 }
 
 p {
